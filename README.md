@@ -56,12 +56,12 @@ CIFAR-10, WideResNet-94-16, 1,000 test images, accuracy in %.
 
 | Model | Clean | FGSM 4/255 | PGD-20 4/255 | FGSM 8/255 | PGD-20 8/255 |
 |:--|:-:|:-:|:-:|:-:|:-:|
-| **RNAF** | **94.7** | **88.1** | **87.2** | **79.2** | **73.1** |
+| **RNAF** | **94.7** | **88.1** | **87.2** | **79.0** | **73.1** |
 | Robust starting classifier, unchanged | 93.8 | 87.4 | 86.5 | 77.9 | 74.1 |
 
 <p align="center"><img src="rnaf_results.png" width="620" alt="Accuracy under PGD-20 for attack budgets from 0 to 16/255. RNAF and its robust starting classifier stay close together, a classifier without a defence falls to 0."></p>
 
-<sub>The chart shows 73.2 at 8/255. It comes from a second training run with the same actions; the two runs differ by 0.1 points.</sub>
+<sub>The chart shows 73.0 at 8/255. The table comes from a second training run with the same actions; the two runs differ by 0.1 points.</sub>
 
 ### RDAPAA: the backdoor is stopped
 
@@ -77,13 +77,13 @@ Imagenette subset, DeiT-Small, 10% poisoned training images, mean of three runs,
 
 ### RDAEAA: CNN and transformer under one threat model
 
-CIFAR-10, white-box PGD-20, accuracy in %.
+CIFAR-10, white-box PGD-20, accuracy in %. The CNN values are the mean of two runs.
 
 | Model | Test images | 4/255 | 8/255 |
 |:--|:-:|:-:|:-:|
 | No defence | 1,000 | 0.0 | 0.0 |
-| **RDAEAA, CNN** (PreActResNet-18) | 1,000 | **74.9** | **58.7** |
-| **RDAEAA, transformer** (XCiT-S12) | 1,000 | **75.2** | **57.5** |
+| **RDAEAA, CNN** (PreActResNet-18) | 1,000 | **75.1** | **57.6** |
+| **RDAEAA, transformer** (XCiT-S12) | 1,000 | **77.0** | **55.4** |
 | *Additional comparison, published weights:* | | | |
 | Hybrid of XCiT-S12 and WideResNet-94-16 | 300 | 84.3 | 72.0 |
 | WideResNet-94-16 alone | 300 | 85.7 | 76.3 |
@@ -113,7 +113,7 @@ Main packages: `adversarial-robustness-toolbox==1.20.1`, `stable-baselines3==2.9
 
 - **Robust pre-training matters most.** RNAF and RDAEAA start from published robust classifiers, and most of their robustness comes from there.
 - **The label check stops the poisoning attack.** It removed all poisoned images in the three runs with 10% poisoning.
-- **PPO is tested against fair controls.** Fixed and random schedules give equal results, so no separate benefit of PPO was measured.
+- **PPO is integrated in all three frameworks.** The training agents of RNAF and RDAEAA tried all actions in their practice runs. The final policy of RNAF lowered the share of attacked images, and the policy of RDAEAA chose adversarial training with PGD in every segment. Fixed and random schedules gave similar robust accuracy (PGD-20 at 8/255: 73.1 to 73.2 against 73.0 for RNAF, 57.7 to 58.9 against 57.6 for the RDAEAA CNN).
 - **The detector is tested against an informed attacker.** It is almost perfect if the attacker does not know it (F1 98 to 99.9%). An attacker who knows it can pass it.
 - **The main experiments use natural images** (CIFAR-10 and Imagenette). Their results do not transfer directly to malware images.
 
@@ -121,7 +121,7 @@ Main packages: `adversarial-robustness-toolbox==1.20.1`, `stable-baselines3==2.9
 
 - Every notebook contains its code, its result logs and its tables in one file.
 - This implementation dates from December 2026. It is not the code behind the earlier published values, and its results differ from them. The RNAF notebook shows both sets of values side by side.
-- The RNAF experiments ran on Google Colab Pro with an NVIDIA L4 GPU. The hybrid comparison ran on a CPU.
+- The experiments ran on Google Colab Pro: the controls and RDAPAA on an NVIDIA A100, and the PPO training of RNAF and RDAEAA and the detector, two-budget, joint-attack and black-box experiments of RNAF on an NVIDIA L4. The hybrid comparison ran on a CPU.
 
 ## 📚 Citation
 
