@@ -22,7 +22,7 @@ National Textile University, Faisalabad, Pakistan
 
 ## 📖 About
 
-> **Thesis:** *Autonomous Detection and Resilience by Steganalysis with Deep Reinforcement Learning in Cybersecurity for Digital Images against Poison and Evasion Adversarial Attacks*
+> **Thesis:** *Deep Reinforcement Learning-Assisted Adversarial Resilience of Image Classifiers against Poison and Evasion Attacks*
 
 Image classifiers can be attacked in two ways. An attacker can **poison** the training data, or make tiny changes to an image so that the trained model is fooled (**evasion**). This repository contains three defence frameworks, one for each technical chapter of the thesis, and the full evaluation of each.
 
